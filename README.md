@@ -1,31 +1,75 @@
-# Business software portfolio — interactive products and source
+# Work / Signal Foundry
 
-Explore business workflows through a bilingual React/TypeScript interface: data imports, reconciliation, API checks and operational review. The repository includes the implementation, local setup and automated verification.
+An inspectable source snapshot behind
+[work.matiushkin.com](https://work.matiushkin.com/en) — Ivan Matiushkin's
+bilingual commercial portfolio for custom websites, business automation and
+bespoke software.
 
 <!-- portfolio-navigation:start -->
-[← Project index](https://github.com/Hadezu#selected-implementations) · [Business software portfolio](https://work.matiushkin.com/en) · [Describe a similar task](https://work.matiushkin.com/en/contact)
-
+[← Ivan's project index](https://github.com/Hadezu#selected-work) ·
+[Experience the live website](https://work.matiushkin.com/en) ·
+[Describe a similar project](https://work.matiushkin.com/en/contact)
 <!-- portfolio-navigation:end -->
 
-Inspectable source for [work.matiushkin.com](https://work.matiushkin.com/en): a bilingual React/TypeScript interface, a Three.js scene, and interactive integration/data demonstrations running on Cloudflare Workers and D1.
+## Start with the live product
 
-## Start with the buyer's problem
+The current production website is **Signal Foundry**: a custom green-black
+visual system with interactive copper 3D, responsive Polish and English
+experiences, commercial service journeys, project cases and working engineering
+demonstrations.
 
-| Need | Explore the implementation | Source to inspect |
+[Open Signal Foundry](https://work.matiushkin.com/en) ·
+[Website development](https://work.matiushkin.com/en/services/websites) ·
+[Business automation](https://work.matiushkin.com/en/services/business-automation) ·
+[Custom software](https://work.matiushkin.com/en/services/custom-software)
+
+The live website currently exposes 72 sitemap URLs across Polish and English.
+That number describes production, **not the older public source snapshot in this
+repository**.
+
+## What this repository proves
+
+This is a curated, runnable inspection snapshot of the portfolio's React,
+TypeScript, Three.js, Cloudflare Worker and D1 foundations. It lets a technical
+reviewer inspect real interface code, interactive behaviour and selected
+business-data demonstrations without receiving private deployment history,
+provider credentials or production bindings.
+
+| Business need | Live experience | Source in this snapshot |
 | --- | --- | --- |
-| React/TypeScript interface or component | [Homepage](https://work.matiushkin.com/en) | `src/PortfolioHome.tsx`, `src/TaskFit.tsx` |
-| Interactive 3D component | Homepage hero: grab a fragment while the assembly continues | `src/hero3d-scene.ts`, `src/hero-assembly-*` |
-| CSV import and reconciliation | [Migration](https://work.matiushkin.com/en/proof/migration) | `src/migration-*`, `worker/native/` |
-| API contract and failure tests | [API tests](https://work.matiushkin.com/en/api-tests) | `src/api-contract.ts`, `src/api-test-pack.ts`, `worker/index.ts` |
-| Reporting discrepancies | [Revenue BI](https://work.matiushkin.com/en/proof/revenue-bi) | `src/revenue-*`, `worker/native/` |
-| Operational review queue | [Operations exceptions](https://work.matiushkin.com/en/operations-exceptions) | `src/OperationsPage.tsx`, native rules |
-| LLM extraction and evaluation | [AI lab](https://work.matiushkin.com/en/proof/ai-automation) | `src/ai-lab-model.ts`, `worker/ai-lab.ts`, `src/ai-lab.test.ts` |
+| Distinctive interactive website | [Signal Foundry](https://work.matiushkin.com/en) | `src/PortfolioHome.tsx`, `src/hero3d-scene.ts`, `src/hero-assembly-*` |
+| Excel/CSV reconciliation | [Migration](https://work.matiushkin.com/en/proof/migration) | `src/migration-*`, `worker/native/` |
+| API contract and failure checks | [API tests](https://work.matiushkin.com/en/api-tests) | `src/api-contract.ts`, `src/api-test-pack.ts`, `worker/index.ts` |
+| Explain reporting discrepancies | [Revenue BI](https://work.matiushkin.com/en/proof/revenue-bi) | `src/revenue-*`, `worker/native/` |
+| Operational exception review | [Operations exceptions](https://work.matiushkin.com/en/operations-exceptions) | `src/OperationsPage.tsx`, native rules |
+| Evaluated AI-assisted extraction | [AI lab](https://work.matiushkin.com/en/proof/ai-automation) | `src/ai-lab-model.ts`, `worker/ai-lab.ts` |
 
-These implementations support engagements ranging from a focused component or integration to a complete business application, with agreed acceptance criteria and a reviewable handover.
+These examples use synthetic data and explicit test scenarios. They demonstrate
+implemented mechanisms; they do not claim client results, certified vendor
+integrations or guaranteed production outcomes.
+
+## Snapshot boundary
+
+The repository is intentionally **not a byte-identical production backup**.
+Its source baseline contains 48 sitemap routes (24 PL/EN pairs) and 13
+interactive demonstrations at the snapshot date. The live website has since
+evolved into the 72-URL Signal Foundry release.
+
+The snapshot keeps production delivery boundaries safe:
+
+- no production secrets, customer data, prospect records or private history;
+- no deployment workflow or production resource identifiers;
+- local contact delivery, metrics collection and paid AI inference disabled;
+- synthetic/test data clearly identified;
+- original portfolio code and branding published for inspection without a new
+  general reuse licence.
+
+See [source provenance](SOURCE.md), [presentation scope](PRESENTATION-SCOPE.md)
+and [verification scope](docs/VERIFICATION.md).
 
 ## Run locally
 
-Node **24**, npm and no Cloudflare account are required for the local demonstration. From this directory:
+Node **24** and npm are required; a Cloudflare account is not.
 
 ```sh
 npm ci
@@ -34,11 +78,10 @@ npm run setup:local
 npm run dev
 ```
 
-Open the localhost URL printed by Vite. D1 runs locally. The runner selects the native TypeScript backend, so Python is unnecessary.
+Open the localhost URL printed by Vite. D1 runs locally and the default runner
+selects the native TypeScript backend.
 
-**Local contact delivery and live AI inference are disabled.** The contact endpoint returns 503, metrics return 204 without collection, and AI requests return 503. No sending or paid inference binding is attached to the default runtime. The reference implementations remain available for code inspection and tests; `wrangler.reference.jsonc` is used only to generate their types. The local UI retains the site's explanatory copy, so the live AI button is not a working local feature.
-
-## Verify
+## Verify the public snapshot
 
 ```sh
 npm test
@@ -49,32 +92,18 @@ npm run test:e2e
 npx playwright test --config playwright.hero.config.ts
 ```
 
-The default browser check covers the local entry point, bilingual routes, measured API results, migration recovery and disabled external actions. Other inherited browser specifications are retained for inspection but are not all part of this local distribution's CI: some target production services or historical copy. See [verification](docs/VERIFICATION.md) for actual executed scope.
+The browser suite covers the local entry point, bilingual routes, measured API
+results, migration recovery, disabled external actions and the adaptive hero.
+See [verification](docs/VERIFICATION.md) for the exact executed scope and known
+boundaries.
 
-The standard CI runs the seven default browser scenarios **and all 19 adaptive-hero scenarios**. The hero configuration starts and stops its own built preview on port 4174; `HERO_QA_URL` can explicitly select an already running preview. These tests block API requests and do not submit enquiries. CI uses lower raster density for its software WebGL renderer; this verifies behavior, not full-resolution GPU performance. [Successful hosted run on the published revision](https://github.com/Hadezu/work-portfolio/actions/runs/37421663110).
+## Need something similar?
 
-## Verification and deployment scope
+You do not need a finished technical specification. Describe the process that
+is too manual, the website that no longer represents the company or the result
+you want to create. We can define the complete project or a focused first stage
+with clear acceptance criteria.
 
-- Unit tests cover validation, mapping, reconciliation, state transitions, permission rules and provider failure scenarios. Mocks and synthetic faults are explicitly identified.
-- API scenario duration is measured around execution and parsing. The UI displays the sum of scenario durations; parallel execution means it is not total wall-clock time or a reliability benchmark.
-- This published source snapshot has 48 sitemap routes (24 PL/EN pairs) and 13 interactive demonstrations at the source snapshot date. See [source provenance](SOURCE.md); this distribution is not byte-identical to the deployed release.
-- No secrets, CVs, prospect records or private repository history belong in this repository.
-- No deployment workflow is included. Production contact handling, provider access, migrations and operational requirements need separate review before any deployment.
-
-## Contact
-
-[work.matiushkin.com](https://work.matiushkin.com/en) · ivan@matiushkin.com
-
-Independent contractor · Poland / remote collaboration  
-Integrations, automation and internal systems for businesses
-
-## Rights
-
-Source is published for inspection. No general reuse licence for original portfolio code or branding is granted by this snapshot. Third-party assets and dependencies retain their own licences; see [NOTICE](NOTICE.md). This avoids implying a licence decision that the owner has not made.
-
-
-## Discuss a similar project
-
-I develop complete applications, integrations and focused improvements to existing software. Send the workflow you want to improve and the outcome you need; we can define the scope, delivery stages and acceptance checks together.
-
-**[Discuss your project](https://work.matiushkin.com/en/contact)** · [More implementations](https://github.com/Hadezu) · [Project context and verification scope](PRESENTATION-SCOPE.md)
+**[Describe your project](https://work.matiushkin.com/en/contact)** ·
+[Explore more implementations](https://github.com/Hadezu) ·
+[ivan@matiushkin.com](mailto:ivan@matiushkin.com)
