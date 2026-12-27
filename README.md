@@ -23,9 +23,17 @@ demonstrations.
 [Business automation](https://work.matiushkin.com/en/services/business-automation) ·
 [Custom software](https://work.matiushkin.com/en/services/custom-software)
 
-The live website currently exposes 72 sitemap URLs across Polish and English.
-That number describes production, **not the older public source snapshot in this
+The live website has evolved beyond this older public source snapshot.
+The current project list describes production, **not the source scope in this
 repository**.
+
+## Economic Network — new public project
+
+An internal commercial CRM with independent GPT/Gemini workflows, shared company history, approvals, Telegram/ChatGPT control and cost tracking. The public demo uses fictional data and no model calls.
+
+[PL project](https://work.matiushkin.com/proof/economic-network) · [EN project](https://work.matiushkin.com/en/proof/economic-network) · [Demonstration and implementation notes](showcases/economic-network/README.md)
+
+The operational CRM backend and private data are not included in this repository.
 
 ## What this repository proves
 
@@ -53,7 +61,7 @@ integrations or guaranteed production outcomes.
 The repository is intentionally **not a byte-identical production backup**.
 Its source baseline contains 48 sitemap routes (24 PL/EN pairs) and 13
 interactive demonstrations at the snapshot date. The live website has since
-evolved into the 72-URL Signal Foundry release.
+evolved beyond that source snapshot.
 
 The snapshot keeps production delivery boundaries safe:
 
