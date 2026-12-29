@@ -54,6 +54,18 @@ The implementation is public in the separate
 Each project page explains what a tailored implementation can include and how
 to discuss your own workflow.
 
+## Training and offline field service
+
+- **Team training:** launch an original SCORM course, resume saved progress,
+  submit a quiz and inspect the server-confirmed result and report.
+  [Try the workflow and inspect the source](showcases/training-flow/README.md).
+- **Field service without a connection:** review a job, record checks, resolve
+  an issue and export a handover protocol from the same device.
+  [Try the PWA and see five functional views](showcases/field-service-pwa/README.md).
+
+Both are original working references with synthetic data. Their runnable source
+projects are published separately and linked from the walkthroughs.
+
 ## Economic Network — new public project
 
 An internal commercial CRM with independent GPT/Gemini workflows, shared company history, approvals, Telegram/ChatGPT control and cost tracking. The public demo uses fictional data and no model calls.
