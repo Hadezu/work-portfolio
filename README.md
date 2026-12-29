@@ -37,6 +37,23 @@ The availability enquiry form saves submissions to a database and sends email no
 - Website development services: https://work.matiushkin.com/services/websites
 Golubie's source code is outside this portfolio snapshot.
 
+## Business workflows you can try
+
+Two working applications show how a spreadsheet-driven process can become a
+usable business tool. These are original demonstrations with synthetic data,
+not client deployments or live banking/payment integrations.
+
+- **Membership and dues:** check member imports, reconcile payments and review
+  unresolved items. [Project and delivery scope](showcases/association-operations/README.md).
+- **Bookings and payment events:** reserve a resource, confirm a simulated
+  payment and inspect cancellation or repeated-event handling.
+  [Project and delivery scope](showcases/booking-payments/README.md).
+
+The implementation is public in the separate
+[Operations Desk repository](https://github.com/Hadezu/operations-desk-reliability).
+Each project page explains what a tailored implementation can include and how
+to discuss your own workflow.
+
 ## Economic Network — new public project
 
 An internal commercial CRM with independent GPT/Gemini workflows, shared company history, approvals, Telegram/ChatGPT control and cost tracking. The public demo uses fictional data and no model calls.
