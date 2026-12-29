@@ -27,6 +27,16 @@ The live website has evolved beyond this older public source snapshot.
 The current project list describes production, **not the source scope in this
 repository**.
 
+## Related delivered website — Golubie
+
+Golubie is a separate production website for an accommodation business.
+It has 80 public pages across four languages.
+The availability enquiry form saves submissions to a database and sends email notifications.
+- Case study in Polish: https://work.matiushkin.com/projects/golubie
+- Case study in English: https://work.matiushkin.com/en/projects/golubie
+- Website development services: https://work.matiushkin.com/services/websites
+Golubie's source code is outside this portfolio snapshot.
+
 ## Economic Network — new public project
 
 An internal commercial CRM with independent GPT/Gemini workflows, shared company history, approvals, Telegram/ChatGPT control and cost tracking. The public demo uses fictional data and no model calls.
