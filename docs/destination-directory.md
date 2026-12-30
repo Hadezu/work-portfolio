@@ -65,8 +65,8 @@ npm run dev
 
 Open the printed local origin and append `/demos/destination-directory/places?lang=en`.
 Restart the local server from the same directory and revisit a published
-workspace link to check persistence. The Content Desk case is available on the
-hosted Work site. [English case](https://work.matiushkin.com/en/projects/content-desk) · [Polish case](https://work.matiushkin.com/projects/content-desk)
+workspace link to check persistence. The local footer link redirects to the
+matching Content Desk case on Work. [English case](https://work.matiushkin.com/en/projects/content-desk) · [Polish case](https://work.matiushkin.com/projects/content-desk)
 
 Stop the interactive server before running the native test suite. Its local
 Worker server starts automatically.

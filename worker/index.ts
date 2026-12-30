@@ -3,7 +3,8 @@ import {renderPage} from './render';
 import {resolveLocale, selectCopy} from '../src/localization-contract';
 import {notFoundCopy} from '../src/not-found-copy';
 import { syntheticSourceOrders, validateTargetOrder } from '../src/api-contract';
-import { metadata, pages } from '../src/metadata';
+import { metadata, pages, productionOrigin } from '../src/metadata';
+import {contentDeskProjectPath} from '../src/content-desk-copy';
 import { labGateway } from './lab-gateway';
 import { supplement } from '../src/supplement-engine';
 import { nativeApi } from './native/api';
@@ -28,6 +29,10 @@ export default {
     if(url.pathname==='/api/contact')return json({error:'contact_disabled_in_local_source'},503);
     if(url.pathname==='/api/metrics')return new Response(null,{status:204});
     const normalizedPath = url.pathname.replace(/\/+$/, '') || '/';
+    if (['GET', 'HEAD'].includes(request.method) &&
+        [contentDeskProjectPath, '/en' + contentDeskProjectPath].includes(url.pathname)) {
+      return Response.redirect(new URL(url.pathname, productionOrigin), 302);
+    }
     if (['GET','HEAD'].includes(request.method) && normalizedPath !== url.pathname && pages[normalizedPath]) {
       url.pathname = normalizedPath;
       return Response.redirect(url.href, 308);

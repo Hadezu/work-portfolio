@@ -147,6 +147,19 @@ for (const locale of ['en', 'pl'] as const) {
   }
 }
 
+test('links both directory locales to the hosted Work case', async ({page}) => {
+  for (const [locale, casePath] of [['pl', '/projects/content-desk'], ['en', '/en/projects/content-desk']]) {
+    await page.goto(base + '/places?lang=' + locale);
+    await expect(page.locator('footer').getByRole('link')).toHaveAttribute('href', casePath);
+    for (const method of ['GET', 'HEAD']) {
+      const response = await page.request.fetch(casePath + '?next=https://example.com', {method, maxRedirects: 0});
+      expect(response.status()).toBe(302);
+      expect(response.headers().location).toBe('https://work.matiushkin.com' + casePath);
+    }
+  }
+  expect((await page.request.get('/en/projects/content-desk-preview', {maxRedirects: 0})).status()).toBe(404);
+});
+
 test('D1 enforces capabilities, exact approval, CAS and backup isolation over HTTP', async ({request, playwright, baseURL}) => {
   const origin = new URL(baseURL!).origin;
   const [editor, reviewer, publisher, newcomer] = await Promise.all(
