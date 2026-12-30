@@ -54,17 +54,23 @@ The implementation is public in the separate
 Each project page explains what a tailored implementation can include and how
 to discuss your own workflow.
 
-## Training and offline field service
+## Working demos
 
-- **Team training:** launch an original SCORM course, resume saved progress,
-  submit a quiz and inspect the server-confirmed result and report.
-  [Try the workflow and inspect the source](showcases/training-flow/README.md).
-- **Field service without a connection:** review a job, record checks, resolve
-  an issue and export a handover protocol from the same device.
-  [Try the PWA and see five functional views](showcases/field-service-pwa/README.md).
+- **Training Flow.** Run a short SCORM course, resume progress, review quiz answers and download this browser’s attempt history as CSV.
+  [Demo](https://work.matiushkin.com/en/training) · [Case in English](https://work.matiushkin.com/en/projects/training-flow) ·
+  [Opis po polsku](https://work.matiushkin.com/projects/training-flow) · [Source](https://github.com/Hadezu/training-workflow-demo).
+- **Field Kit.** Record checks, resolve an issue and produce a handover offline. Export and restore a backup of saved jobs between browsers.
+  [Demo](https://work.matiushkin.com/samples/field-kit/?lang=en) · [Case in English](https://work.matiushkin.com/en/projects/field-service-pwa) ·
+  [Opis po polsku](https://work.matiushkin.com/projects/field-service-pwa) · [Source](https://github.com/Hadezu/field-service-pwa-demo).
+- **Content Desk.** Edit bilingual pages, restore a local draft and compare revisions before role-based approval and publishing.
+  [Demo](https://work.matiushkin.com/en/content-desk) · [Case in English](https://work.matiushkin.com/en/projects/content-desk) ·
+  [Opis po polsku](https://work.matiushkin.com/projects/content-desk) · [Source](https://github.com/Hadezu/content-desk-demo).
 
-Both are original working references with synthetic data. Their runnable source
-projects are published separately and linked from the walkthroughs.
+These independent demos use synthetic data. Training attempts are scoped to one
+browser, Field Kit saves jobs on the device, and Content Desk uses temporary
+demo workspaces. Each source link opens a separate runnable project.
+
+The [training walkthrough](showcases/training-flow/README.md) and [Field Kit walkthrough](showcases/field-service-pwa/README.md) show more of each workflow.
 
 ## Economic Network — new public project
 
