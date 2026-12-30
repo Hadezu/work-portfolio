@@ -72,6 +72,24 @@ demo workspaces. Each source link opens a separate runnable project.
 
 The [training walkthrough](showcases/training-flow/README.md) and [Field Kit walkthrough](showcases/field-service-pwa/README.md) show more of each workflow.
 
+## Product configurator demo
+
+Configure a desk or cabinet with dependent options, calculate a sample price
+and lead time, and download the quote as JSON. The Worker validates choices
+against its versioned synthetic catalog and calculates the quote on the server.
+
+This snapshot includes the Polish and English interface, the catalog, quote
+and validation endpoints, and local API and browser tests. The demo is
+stateless and uses fictional products, prices and lead times. It has no
+connection to a client PIM, inventory system, ordering or payments.
+
+Run the snapshot locally using the instructions below, then open
+`/en/api-tests#product-configurator` or `/api-tests#product-configurator`.
+The corresponding hosted routes are the
+[English API testing page](https://work.matiushkin.com/en/api-tests#product-configurator)
+and the [Polish API testing page](https://work.matiushkin.com/api-tests#product-configurator).
+The hosted website may run a different revision.
+
 ## Economic Network — new public project
 
 An internal commercial CRM with independent GPT/Gemini workflows, shared company history, approvals, Telegram/ChatGPT control and cost tracking. The public demo uses fictional data and no model calls.

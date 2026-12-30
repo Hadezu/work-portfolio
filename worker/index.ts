@@ -8,6 +8,7 @@ import { labGateway } from './lab-gateway';
 import { supplement } from '../src/supplement-engine';
 import { nativeApi } from './native/api';
 import { D1Reports } from './native/storage';
+import { isProductConfiguratorPath, productConfiguratorApi } from './product-configurator-api';
 
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
@@ -64,6 +65,7 @@ export default {
         } })
         .transform(response);
     }
+    if (isProductConfiguratorPath(url.pathname)) return productConfiguratorApi(request);
     if (request.method === 'GET' && url.pathname === '/api/demo/source/orders') {
       return json({ data: syntheticSourceOrders, meta: { synthetic: true, count: syntheticSourceOrders.length } });
     }
