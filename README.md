@@ -72,6 +72,16 @@ demo workspaces. Each source link opens a separate runnable project.
 
 The [training walkthrough](showcases/training-flow/README.md) and [Field Kit walkthrough](showcases/field-service-pwa/README.md) show more of each workflow.
 
+## Destination directory
+
+Browse a fictional tourism catalogue in [Polish](https://work.matiushkin.com/demos/destination-directory/places?lang=pl)
+or [English](https://work.matiushkin.com/demos/destination-directory/places?lang=en).
+Create a workspace to edit and review a place, publish it, and verify the change
+in the visitor catalogue. The Work Worker and D1 also handle rollback and JSON
+backup recovery. The hosted demo uses fictional content and 24-hour workspaces.
+The [source and local runbook](docs/destination-directory.md) describe the editorial
+flow, tests and optional dedicated local storage.
+
 ## Product configurator demo
 
 Configure a desk or cabinet with dependent options, calculate a sample price

@@ -9,6 +9,7 @@ import { supplement } from '../src/supplement-engine';
 import { nativeApi } from './native/api';
 import { D1Reports } from './native/storage';
 import { isProductConfiguratorPath, productConfiguratorApi } from './product-configurator-api';
+import {destinationDirectory,isDirectoryPath} from './destination-directory/http';
 
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
@@ -23,6 +24,7 @@ function notFoundHtml(path: string) {
 export default {
   async fetch(request: Request, env: Env, ctx:ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+    if (isDirectoryPath(url.pathname)) return destinationDirectory(request,env);
     if(url.pathname==='/api/contact')return json({error:'contact_disabled_in_local_source'},503);
     if(url.pathname==='/api/metrics')return new Response(null,{status:204});
     const normalizedPath = url.pathname.replace(/\/+$/, '') || '/';
