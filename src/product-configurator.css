@@ -1,0 +1,143 @@
+.product-configurator-jump {
+  display: inline-block;
+  margin-top: .75rem;
+  color: #155d89;
+  font-weight: 700;
+  text-underline-offset: .24em;
+}
+
+.product-configurator {
+  scroll-margin-top: 100px;
+}
+
+.product-configurator .workspace-top {
+  margin-bottom: .6rem;
+}
+
+.product-configurator-note {
+  margin: 0 0 1.4rem;
+  color: #455867;
+  font-size: .94rem;
+}
+
+.product-configurator-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.product-configurator fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  gap: 1rem;
+  border: 0;
+}
+
+.product-configurator label {
+  display: grid;
+  align-content: end;
+  gap: .35rem;
+  min-width: 0;
+  font-weight: 650;
+}
+
+.product-configurator select {
+  min-height: 44px;
+  min-width: 0;
+  width: 100%;
+  padding: .5rem;
+  border: 1px solid #6b8190;
+  border-radius: 6px;
+  background: #fff;
+  color: #1c3446;
+  font: inherit;
+}
+
+.product-configurator button {
+  min-height: 44px;
+  white-space: normal;
+}
+
+.product-configurator fieldset button {
+  justify-self: start;
+}
+
+.product-configurator-response {
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  min-height: 12rem;
+  border: 1px solid #cad7e0;
+  background: #f3f7fa;
+  border-radius: 8px;
+}
+
+.product-configurator h3 {
+  margin: 0 0 .75rem;
+  font-size: 1.1rem;
+}
+
+.product-configurator-response p {
+  margin: .55rem 0;
+}
+
+.product-configurator-response dl {
+  margin: .75rem 0 1rem;
+}
+
+.product-configurator-response dl div + div {
+  margin-top: .6rem;
+}
+
+.product-configurator-response dt {
+  color: #455867;
+  font-size: .9rem;
+}
+
+.product-configurator-response dd {
+  margin: .15rem 0 0;
+  font-weight: 700;
+}
+
+.product-configurator-price {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+
+.product-configurator-examples {
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid #cad7e0;
+}
+
+.product-configurator-example-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.product-configurator-example-actions p {
+  margin: .4rem 0 0;
+  color: #455867;
+  font-size: .9rem;
+}
+
+.product-configurator :focus-visible,
+.product-configurator-jump:focus-visible {
+  outline: 3px solid #176a9b;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .product-configurator-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .product-configurator fieldset {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
