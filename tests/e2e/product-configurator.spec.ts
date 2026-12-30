@@ -121,11 +121,11 @@ for (const locale of ['pl', 'en'] as const) {
       const size = panel.getByRole('combobox', { name: pl ? 'Rozmiar' : 'Size', exact: true });
       const finish = panel.getByRole('combobox', { name: pl ? 'Wykończenie' : 'Finish', exact: true });
       const cable = panel.getByRole('combobox', { name: pl ? 'Prowadzenie kabli' : 'Cable management', exact: true });
-      await expect(finish.locator('option[value="veneer"]')).toBeDisabled();
-      await expect(cable.locator('option[value="port"]')).toBeDisabled();
-      await expect(cable.locator('option[value="tray"]')).toBeDisabled();
+      await expect(finish.locator('option[value="veneer"]')).toHaveAttribute('disabled', '');
+      await expect(cable.locator('option[value="port"]')).toHaveAttribute('disabled', '');
+      await expect(cable.locator('option[value="tray"]')).toHaveAttribute('disabled', '');
       await size.selectOption('wide');
-      await expect(cable.locator('option[value="port"]')).toBeEnabled();
+      await expect(cable.locator('option[value="port"]')).not.toHaveAttribute('disabled', '');
       await finish.selectOption('veneer');
       await cable.selectOption('tray');
       await size.selectOption('compact');
@@ -190,11 +190,13 @@ for (const locale of ['pl', 'en'] as const) {
 
 test('Product configurator can recover from a failed catalog and a stale active quote', async ({ page }) => {
   await page.route('**/api/metrics', route => route.fulfill({ status: 204 }));
-  await page.route('**' + configuratorPaths.catalog, route => route.fulfill({ status: 503 }), { times: 1 });
+  const catalogUrl = '**' + configuratorPaths.catalog;
+  await page.route(catalogUrl, route => route.fulfill({ status: 503 }));
   await page.goto('/en/api-tests#product-configurator');
   const panel = page.getByRole('region', { name: 'Product configurator' });
   await expect(panel.getByRole('status')).toHaveText('The catalog could not be loaded.');
   const reload = panel.getByRole('button', { name: 'Reload catalog' });
+  await page.unroute(catalogUrl);
   await reload.click();
   await expect(panel.getByRole('combobox', { name: 'Product', exact: true })).toHaveValue('desk');
 
@@ -264,14 +266,16 @@ test('Product configurator isolates a malformed catalog from the 12-scenario wor
   const panel = page.getByRole('region', { name: 'Product configurator' });
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
+  const catalogUrl = '**' + configuratorPaths.catalog;
   for (const product of malformed) {
-    await page.route('**' + configuratorPaths.catalog, route => route.fulfill({
+    await page.route(catalogUrl, route => route.fulfill({
       status: 200, json: { ...valid, products: [desk, product] },
-    }), { times: 1 });
+    }));
     await page.reload();
     await expect(panel.getByRole('status')).toHaveText('The catalog could not be loaded.');
     await expect(page.getByRole('main')).toBeVisible();
     await expect(page.getByTestId('contract-version')).toHaveText('target-order-response/1.2');
+    await page.unroute(catalogUrl);
   }
   await panel.getByRole('button', { name: 'Reload catalog' }).click();
   await expect(panel.getByRole('combobox', { name: 'Product', exact: true })).toHaveValue('desk');
@@ -281,11 +285,13 @@ test('Product configurator isolates a malformed catalog from the 12-scenario wor
 test('Product configurator releases stalled catalog and quote requests for retry', async ({ page }) => {
   test.setTimeout(35_000);
   await page.route('**/api/metrics', route => route.fulfill({ status: 204 }));
+  const catalogUrl = '**' + configuratorPaths.catalog;
   let releaseCatalog = () => {};
-  await page.route('**' + configuratorPaths.catalog, async route => {
-    await new Promise<void>(resolve => { releaseCatalog = resolve; });
+  const stalledCatalog = new Promise<void>(resolve => { releaseCatalog = resolve; });
+  await page.route(catalogUrl, async route => {
+    await stalledCatalog;
     await route.abort().catch(() => {});
-  }, { times: 1 });
+  });
   await page.goto('/en/api-tests#product-configurator');
   const panel = page.getByRole('region', { name: 'Product configurator' });
   try {
@@ -294,6 +300,7 @@ test('Product configurator releases stalled catalog and quote requests for retry
     await expect(page.getByTestId('contract-version')).toHaveText('target-order-response/1.2');
   } finally {
     releaseCatalog();
+    await page.unroute(catalogUrl);
   }
   await panel.getByRole('button', { name: 'Reload catalog' }).click();
 
